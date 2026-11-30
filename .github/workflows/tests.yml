@@ -13,7 +13,12 @@ jobs:
       matrix:
         php: ['8.3', '8.4']
         laravel: ['12.*', '13.*']
-    name: PHP ${{ matrix.php }} · Laravel ${{ matrix.laravel }}
+        user-key: ['int']
+        include:
+          - php: '8.4'
+            laravel: '13.*'
+            user-key: 'uuid'
+    name: PHP ${{ matrix.php }} · Laravel ${{ matrix.laravel }} · ${{ matrix.user-key }} keys
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
@@ -24,6 +29,8 @@ jobs:
       - run: composer require "illuminate/contracts:${{ matrix.laravel }}" --no-interaction --no-update
       - run: composer update --prefer-dist --no-interaction
       - run: vendor/bin/phpunit
+        env:
+          FILAMENT_XLSX_EXPORT_TEST_USER_KEY: ${{ matrix.user-key }}
 
   static:
     runs-on: ubuntu-latest

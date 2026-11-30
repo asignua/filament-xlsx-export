@@ -417,6 +417,10 @@ keys and placeholders. Override a string by publishing the translations (`--tag=
 The package ships [Laravel Boost](https://laravel.com/docs/boost) guidelines (`resources/boost/guidelines/core.blade.php`)
 that describe the actions, `ColumnFormat` and the options, so a coding agent wires it up correctly.
 
+## UUID / ULID keys
+
+The exporting user is kept as given by the guard (an int or a string) and compared as a string: the owner of a streamed or queued download, the per-user queue cap and the user a queued export runs as and notifies. Users with `HasUuids`, `HasUlids` or any other string key work exactly like integer ones. There is no table, so no migration.
+
 ## Testing
 
 ```bash
@@ -424,6 +428,12 @@ composer install
 vendor/bin/phpunit
 vendor/bin/phpstan analyse --memory-limit=1G
 vendor/bin/pint --test
+```
+
+The suite also runs with UUID user keys (the CI does both):
+
+```bash
+FILAMENT_XLSX_EXPORT_TEST_USER_KEY=uuid vendor/bin/phpunit
 ```
 
 The suite runs on [Orchestra Testbench](https://packages.tools/testbench) with a `workbench/` panel and an `Order`
