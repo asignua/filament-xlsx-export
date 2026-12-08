@@ -31,6 +31,11 @@ jobs:
       - run: vendor/bin/phpunit
         env:
           FILAMENT_XLSX_EXPORT_TEST_USER_KEY: ${{ matrix.user-key }}
+      - name: phpunit (immutable dates)
+        if: matrix.php == '8.4' && matrix.laravel == '13.*' && matrix.user-key == 'int'
+        run: vendor/bin/phpunit
+        env:
+          FILAMENT_TEST_IMMUTABLE_DATES: '1'
 
   static:
     runs-on: ubuntu-latest
