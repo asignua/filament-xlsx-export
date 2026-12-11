@@ -43,7 +43,7 @@ This plugin does exactly that, and keeps core's `Exporter` usable too (see [Type
 
 The export modal with the column picker:
 
-![Export modal](https://raw.githubusercontent.com/asignua/filament-xlsx-export/v1.1.0/art/export-modal.jpg)
+![The Export to Excel modal over an orders table, with checkboxes to pick the columns](https://raw.githubusercontent.com/asignua/filament-xlsx-export/v1.1.0/art/export-modal.jpg)
 
 The downloaded workbook - numbers, dates and booleans are real cells, the total is a bold row (a rendering of the file's cells, not a screenshot of Excel):
 
