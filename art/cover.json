@@ -1,0 +1,17 @@
+{
+    "shots": [],
+    "covers": [
+        {
+            "html": "../../scripts/art/cover.html",
+            "out": "cover.jpg",
+            "query": {
+                "eyebrow": "Plugin for Filament 5",
+                "title": "Real Excel from any table",
+                "lead": "Download what is on screen as an XLSX with numbers, dates and booleans as real cells. Instant for small tables, queued in the background for big ones.",
+                "chips": "Typed cells|Instant download|Background queue",
+                "shot": "../../filament-xlsx-export/art/workbook.jpg",
+                "crop": "0,0,2880,1625"
+            }
+        }
+    ]
+}
